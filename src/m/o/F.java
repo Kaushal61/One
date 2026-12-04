@@ -21,8 +21,7 @@ import java.util.zip.*;
 public class F extends Activity {
     static final String IMG = "|jpg|jpeg|png|webp|gif|bmp|";
     static final String VID = "|mp4|mkv|webm|3gp|mov|";
-    static final String ALL = IMG + "mp4|mkv|webm|3gp|mov|pdf|zip|apk|";
-
+    
     final ArrayList<File> list = new ArrayList<>();
     ArrayAdapter<File> ad;
     ListView lv;
@@ -179,8 +178,7 @@ public class F extends Activity {
                 if (root && "Android".equals(n)) continue;
                 scan(f, out, false);
             } else {
-                String e = ext(n);
-                if (!e.isEmpty() && ALL.contains("|" + e + "|")) out.add(f);
+                out.add(f);
             }
         }
     }
